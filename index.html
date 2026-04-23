@@ -1,0 +1,362 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent}
+.root{display:flex;flex-direction:column;align-items:center;gap:48px;padding:24px 0 40px}
+.label{display:inline-flex;align-items:center;gap:6px;background:#EDE9FE;color:#4C1D95;border-radius:99px;padding:5px 14px;font-size:11px;font-weight:600;letter-spacing:.04em;margin-bottom:10px}
+.label-dot{width:6px;height:6px;border-radius:50%;background:#7C3AED}
+.frame{width:360px;border-radius:40px;overflow:hidden;border:1.5px solid #C4B5FD;background:#F5F3FF;box-shadow:0 12px 40px rgba(124,58,237,.18),0 2px 8px rgba(37,117,252,.10)}
+.block{display:flex;flex-direction:column;align-items:center}
+
+/* ── SHARED ── */
+.grad{background:linear-gradient(155deg,#6A11CB 0%,#2575FC 100%)}
+.pill{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 0;text-align:center}
+.pill-n{font-size:19px;font-weight:700;color:#fff}
+.pill-l{font-size:10px;color:rgba(255,255,255,.65);margin-top:2px}
+.prog-bar{height:6px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#a78bfa,#60a5fa)}
+.section-head{font-size:13px;font-weight:700;color:#1e1b4b;padding:0 20px;margin-bottom:10px}
+.card-white{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 12px rgba(124,58,237,.08)}
+
+/* ── SCREEN 1: LOGIN ── */
+.s1-top{padding:52px 28px 28px;display:flex;flex-direction:column;align-items:center}
+.s1-logo{width:62px;height:62px;background:rgba(255,255,255,.18);border-radius:20px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;border:1.5px solid rgba(255,255,255,.3)}
+.s1-appname{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.s1-tag{font-size:12px;color:rgba(255,255,255,.68);margin-top:5px;margin-bottom:30px}
+.s1-card{background:#fff;border-radius:26px;margin:0 18px;padding:26px 22px 22px;box-shadow:0 10px 32px rgba(37,117,252,.13)}
+.field-wrap{margin-bottom:14px}
+.field-lbl{font-size:10px;font-weight:700;color:#7C3AED;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.field-box{background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:9px}
+.field-ico{width:16px;height:16px;flex-shrink:0}
+.field-ph{font-size:13px;color:#A78BFA}
+.s1-btn{width:100%;background:linear-gradient(90deg,#6A11CB,#2575FC);border:none;border-radius:13px;padding:14px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;margin-top:6px;letter-spacing:.02em}
+.s1-signup{text-align:center;margin-top:14px;font-size:12px;color:#9CA3AF}
+.s1-signup span{color:#7C3AED;font-weight:600;cursor:pointer}
+.s1-divider{display:flex;align-items:center;gap:10px;margin:14px 0}
+.s1-divider-line{flex:1;height:.5px;background:#E5E7EB}
+.s1-divider-txt{font-size:11px;color:#9CA3AF}
+.s1-social{display:flex;gap:10px;margin-bottom:4px}
+.s1-soc-btn{flex:1;background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:11px;padding:10px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:600;color:#374151;cursor:pointer}
+
+/* ── SCREEN 2: HOME ── */
+.s2-bg{background:#F5F3FF}
+.s2-hdr{background:linear-gradient(155deg,#6A11CB 0%,#2575FC 100%);padding:40px 20px 56px;position:relative}
+.s2-hdr-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.s2-welcome{font-size:11px;color:rgba(255,255,255,.7)}
+.s2-name{font-size:18px;font-weight:700;color:#fff;margin-top:2px}
+.s2-av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.s2-notif{position:relative}
+.s2-notif-dot{position:absolute;top:-1px;right:-1px;width:8px;height:8px;background:#F87171;border-radius:50%;border:1.5px solid #fff}
+.s2-search{background:#fff;border-radius:14px;padding:11px 16px;display:flex;align-items:center;gap:9px;margin:0 20px;position:relative;top:-22px;box-shadow:0 4px 16px rgba(124,58,237,.12);border:1px solid #EDE9FE}
+.s2-search-ph{font-size:13px;color:#9CA3AF;flex:1}
+.s2-search-filter{background:#EDE9FE;border-radius:8px;padding:5px 8px;font-size:11px;color:#7C3AED;font-weight:600}
+.s2-content{padding:0 20px;margin-top:-10px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.cat-card{border-radius:18px;padding:14px 14px 12px;cursor:pointer;position:relative;overflow:hidden}
+.cat-card-inner{position:relative;z-index:1}
+.cat-ico-wrap{width:36px;height:36px;background:rgba(255,255,255,.25);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.cat-name{font-size:13px;font-weight:700;color:#fff}
+.cat-count{font-size:10px;color:rgba(255,255,255,.75);margin-top:2px}
+.cat-1{background:linear-gradient(140deg,#7C3AED,#4F46E5)}
+.cat-2{background:linear-gradient(140deg,#0891B2,#06B6D4)}
+.cat-3{background:linear-gradient(140deg,#DB2777,#9333EA)}
+.cat-4{background:linear-gradient(140deg,#D97706,#F59E0B)}
+.feat-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:18px}
+.feat-row::-webkit-scrollbar{display:none}
+.feat-card{min-width:148px;background:#fff;border-radius:18px;padding:12px;flex-shrink:0;box-shadow:0 2px 10px rgba(124,58,237,.08)}
+.feat-img{height:68px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.feat-title{font-size:11px;font-weight:700;color:#1e1b4b;margin-bottom:3px;line-height:1.3}
+.feat-by{font-size:10px;color:#9CA3AF;margin-bottom:7px}
+.feat-prog-bar{height:4px;background:#EDE9FE;border-radius:99px;overflow:hidden;margin-bottom:3px}
+.feat-prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7C3AED,#2575FC)}
+.feat-pct{font-size:10px;color:#7C3AED;font-weight:600}
+.s2-continue{background:linear-gradient(90deg,#6A11CB,#2575FC);border:none;border-radius:13px;padding:13px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;width:100%;margin-bottom:20px;letter-spacing:.02em}
+
+/* ── SCREEN 3: DASHBOARD ── */
+.s3-bg{background:#F5F3FF}
+.s3-hdr{background:linear-gradient(155deg,#6A11CB 0%,#2575FC 100%);padding:40px 20px 28px}
+.s3-hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.s3-hdr-title{font-size:16px;font-weight:700;color:#fff}
+.s3-hdr-sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
+.s3-av{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);border:2.5px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.s3-stats{display:flex;gap:8px}
+.s3-stat{flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 6px;text-align:center;border:1px solid rgba(255,255,255,.2)}
+.s3-stat-n{font-size:18px;font-weight:700;color:#fff}
+.s3-stat-l{font-size:9px;color:rgba(255,255,255,.65);margin-top:2px;line-height:1.3}
+.s3-body{padding:16px 18px 20px}
+.prog-card{background:#fff;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(124,58,237,.08)}
+.prog-card-row{display:flex;align-items:center;gap:14px}
+.circ-wrap{position:relative;width:80px;height:80px;flex-shrink:0}
+.prog-info{flex:1}
+.prog-title{font-size:13px;font-weight:700;color:#1e1b4b;margin-bottom:3px}
+.prog-sub{font-size:11px;color:#9CA3AF;margin-bottom:10px}
+.prog-big-bar{height:8px;background:#EDE9FE;border-radius:99px;overflow:hidden;margin-bottom:4px}
+.prog-big-fill{height:100%;width:70%;background:linear-gradient(90deg,#7C3AED,#2575FC);border-radius:99px}
+.prog-lbl{display:flex;justify-content:space-between;font-size:10px;color:#9CA3AF}
+.week-grid{display:flex;gap:6px;align-items:flex-end;height:50px;margin-bottom:6px}
+.week-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.week-bar{width:100%;border-radius:4px 4px 0 0;min-height:6px}
+.week-day{font-size:9px;color:#9CA3AF}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.ri{background:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(124,58,237,.07)}
+.ri-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ri-title{font-size:12px;font-weight:700;color:#1e1b4b}
+.ri-meta{font-size:10px;color:#9CA3AF;margin-top:2px}
+.ri-prog{font-size:10px;font-weight:600;color:#7C3AED;margin-top:4px}
+.ri-time{font-size:10px;color:#C4B5FD;margin-left:auto;white-space:nowrap}
+.s3-back{margin:14px 0 0;background:#fff;border:2px solid #DDD6FE;border-radius:13px;padding:12px;font-size:13px;font-weight:700;color:#7C3AED;cursor:pointer;width:100%;text-align:center}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Infinity Learning mobile app prototype — three screens: Login, Home, and Dashboard displayed vertically.</h2>
+
+<div class="root">
+
+  <!-- SCREEN 1 -->
+  <div class="block">
+    <div class="label"><span class="label-dot"></span>01 — Login screen</div>
+    <div class="frame">
+      <div class="s1-top grad">
+        <div class="s1-logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4C9.37 4 4 9.37 4 16s5.37 12 12 12 12-5.37 12-12S22.63 4 16 4Z" stroke="white" stroke-width="2"/>
+            <path d="M10 16a6 6 0 0 1 6-6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22 16a6 6 0 0 1-6 6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="s1-appname">Infinity Learning</div>
+        <div class="s1-tag">Learn Without Limits</div>
+        <div class="s1-card">
+          <div class="field-wrap">
+            <div class="field-lbl">Email address</div>
+            <div class="field-box">
+              <svg class="field-ico" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="#A78BFA" stroke-width="1.3"/><path d="m1 5 7 5 7-5" stroke="#A78BFA" stroke-width="1.3"/></svg>
+              <span class="field-ph">you@email.com</span>
+            </div>
+          </div>
+          <div class="field-wrap">
+            <div class="field-lbl">Password</div>
+            <div class="field-box">
+              <svg class="field-ico" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="#A78BFA" stroke-width="1.3"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#A78BFA" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="10.5" r="1" fill="#A78BFA"/></svg>
+              <span class="field-ph">••••••••</span>
+            </div>
+          </div>
+          <div style="text-align:right;margin-bottom:14px"><span style="font-size:11px;color:#7C3AED;font-weight:600;cursor:pointer">Forgot password?</span></div>
+          <button class="s1-btn">Login</button>
+          <div class="s1-divider"><div class="s1-divider-line"></div><div class="s1-divider-txt">or continue with</div><div class="s1-divider-line"></div></div>
+          <div class="s1-social">
+            <div class="s1-soc-btn">
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18Z" fill="#34A853"/><path d="M3.964 10.707A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.039l3.007-2.332Z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.961L3.964 7.293C4.672 5.163 6.656 3.58 9 3.58Z" fill="#EA4335"/></svg>
+              Google
+            </div>
+            <div class="s1-soc-btn">
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M9 0C4.03 0 0 4.03 0 9c0 3.98 2.58 7.35 6.16 8.54.45.08.61-.2.61-.44v-1.54C4.15 16.11 3.63 14.4 3.63 14.4c-.41-1.04-1-1.32-1-1.32-.82-.56.06-.55.06-.55.9.06 1.38.93 1.38.93.8 1.37 2.1.97 2.61.74.08-.58.31-.97.57-1.19-2-.23-4.1-1-4.1-4.45 0-.98.35-1.79.93-2.42-.09-.23-.4-1.15.09-2.39 0 0 .76-.24 2.5.93A8.7 8.7 0 0 1 9 4.07c.77 0 1.55.1 2.27.3 1.73-1.17 2.5-.93 2.5-.93.49 1.24.18 2.16.09 2.39.58.63.93 1.44.93 2.42 0 3.46-2.1 4.22-4.1 4.45.32.28.6.82.6 1.65v2.45c0 .24.16.52.62.43C15.42 16.35 18 12.98 18 9c0-4.97-4.03-9-9-9Z" fill="#333"/></svg>
+              GitHub
+            </div>
+          </div>
+          <div class="s1-signup">New user? <span>Create an account</span></div>
+        </div>
+      </div>
+      <div style="height:16px;background:#F5F3FF"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div class="block">
+    <div class="label"><span class="label-dot"></span>02 — Home screen</div>
+    <div class="frame">
+      <div class="s2-bg">
+        <div class="s2-hdr">
+          <div class="s2-hdr-row">
+            <div>
+              <div class="s2-welcome">Good morning</div>
+              <div class="s2-name">Welcome Back, Aryan</div>
+            </div>
+            <div class="s2-notif s2-av">AK<span class="s2-notif-dot"></span></div>
+          </div>
+        </div>
+        <div class="s2-search">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="#9CA3AF" stroke-width="1.4"/><path d="m11 11 2.5 2.5" stroke="#9CA3AF" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="s2-search-ph">Search courses, topics…</span>
+          <span class="s2-search-filter">Filter</span>
+        </div>
+        <div class="s2-content">
+          <div class="section-head">Categories</div>
+          <div class="cat-grid">
+            <div class="cat-card cat-1">
+              <div class="cat-card-inner">
+                <div class="cat-ico-wrap">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="3" width="16" height="12" rx="2" stroke="white" stroke-width="1.4"/><path d="M5 7h8M5 10h5" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </div>
+                <div class="cat-name">Programming</div>
+                <div class="cat-count">48 courses</div>
+              </div>
+            </div>
+            <div class="cat-card cat-2">
+              <div class="cat-card-inner">
+                <div class="cat-ico-wrap">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="3.5" stroke="white" stroke-width="1.4"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.22 3.22l1.41 1.41M13.37 13.37l1.41 1.41M3.22 14.78l1.41-1.41M13.37 4.63l1.41-1.41" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </div>
+                <div class="cat-name">Science</div>
+                <div class="cat-count">32 courses</div>
+              </div>
+            </div>
+            <div class="cat-card cat-3">
+              <div class="cat-card-inner">
+                <div class="cat-ico-wrap">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 15 9 3l6 12H3Z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.5 11h7" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </div>
+                <div class="cat-name">Mathematics</div>
+                <div class="cat-count">27 courses</div>
+              </div>
+            </div>
+            <div class="cat-card cat-4">
+              <div class="cat-card-inner">
+                <div class="cat-ico-wrap">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="white" stroke-width="1.4"/><ellipse cx="9" cy="9" rx="3" ry="7" stroke="white" stroke-width="1.4"/><path d="M2 9h14" stroke="white" stroke-width="1.4"/></svg>
+                </div>
+                <div class="cat-name">Languages</div>
+                <div class="cat-count">19 courses</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head" style="padding-left:0">Featured Courses</div>
+          <div class="feat-row">
+            <div class="feat-card">
+              <div class="feat-img" style="background:#EDE9FE">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="3" fill="#7C3AED" opacity=".18"/><path d="M10 16h16M10 20h10" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/><path d="M14 12V8" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feat-title">Python for Beginners</div>
+              <div class="feat-by">by Dr. Sarah Kim</div>
+              <div class="feat-prog-bar"><div class="feat-prog-fill" style="width:64%"></div></div>
+              <div class="feat-pct">64% complete</div>
+            </div>
+            <div class="feat-card">
+              <div class="feat-img" style="background:#E0F2FE">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="3" fill="#0891B2" opacity=".18"/><path d="M11 14l5 4-5 4M18 22h7" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="feat-title">HTML &amp; CSS Basics</div>
+              <div class="feat-by">by Alex Turner</div>
+              <div class="feat-prog-bar"><div class="feat-prog-fill" style="width:88%"></div></div>
+              <div class="feat-pct">88% complete</div>
+            </div>
+            <div class="feat-card">
+              <div class="feat-img" style="background:#FCE7F3">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10" fill="#DB2777" opacity=".15"/><path d="M14 18h8M18 14v8" stroke="#DB2777" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="feat-title">Data Science 101</div>
+              <div class="feat-by">by Prof. Liu Wei</div>
+              <div class="feat-prog-bar"><div class="feat-prog-fill" style="width:38%"></div></div>
+              <div class="feat-pct">38% complete</div>
+            </div>
+          </div>
+
+          <button class="s2-continue">Go to Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div class="block">
+    <div class="label"><span class="label-dot"></span>03 — Dashboard screen</div>
+    <div class="frame">
+      <div class="s3-bg">
+        <div class="s3-hdr grad">
+          <div class="s3-hdr-top">
+            <div>
+              <div class="s3-hdr-title">My Dashboard</div>
+              <div class="s3-hdr-sub">Keep up the great work, Aryan!</div>
+            </div>
+            <div class="s3-av">AK</div>
+          </div>
+          <div class="s3-stats">
+            <div class="s3-stat"><div class="s3-stat-n">12</div><div class="s3-stat-l">Courses enrolled</div></div>
+            <div class="s3-stat"><div class="s3-stat-n">48h</div><div class="s3-stat-l">Hours learned</div></div>
+            <div class="s3-stat"><div class="s3-stat-n">7</div><div class="s3-stat-l">Day streak</div></div>
+            <div class="s3-stat"><div class="s3-stat-n">94</div><div class="s3-stat-l">XP points</div></div>
+          </div>
+        </div>
+
+        <div class="s3-body">
+          <div class="prog-card">
+            <div class="prog-card-row">
+              <div class="circ-wrap">
+                <svg width="80" height="80" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="#EDE9FE" stroke-width="8"/>
+                  <circle cx="40" cy="40" r="32" fill="none" stroke="url(#cg)" stroke-width="8"
+                    stroke-dasharray="201.06" stroke-dashoffset="60.32" stroke-linecap="round"
+                    transform="rotate(-90 40 40)"/>
+                  <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2575FC"/></linearGradient></defs>
+                  <text x="40" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b4b">70%</text>
+                  <text x="40" y="49" text-anchor="middle" font-size="9" fill="#9CA3AF">Overall</text>
+                </svg>
+              </div>
+              <div class="prog-info">
+                <div class="prog-title">Overall progress</div>
+                <div class="prog-sub">You're 70% toward your monthly goal</div>
+                <div class="prog-big-bar"><div class="prog-big-fill"></div></div>
+                <div class="prog-lbl"><span>0%</span><span>Goal: 100%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head" style="padding:0 0 10px">Weekly activity</div>
+          <div class="card-white" style="margin-bottom:14px;padding:14px 16px">
+            <div class="week-grid">
+              <div class="week-bar-wrap"><div class="week-bar" style="height:60%;background:#DDD6FE"></div><div class="week-day">M</div></div>
+              <div class="week-bar-wrap"><div class="week-bar" style="height:85%;background:linear-gradient(180deg,#7C3AED,#2575FC)"></div><div class="week-day">T</div></div>
+              <div class="week-bar-wrap"><div class="week-bar" style="height:45%;background:#DDD6FE"></div><div class="week-day">W</div></div>
+              <div class="week-bar-wrap"><div class="week-bar" style="height:100%;background:linear-gradient(180deg,#7C3AED,#2575FC)"></div><div class="week-day">T</div></div>
+              <div class="week-bar-wrap"><div class="week-bar" style="height:70%;background:#DDD6FE"></div><div class="week-day">F</div></div>
+              <div class="week-bar-wrap"><div class="week-bar" style="height:30%;background:#DDD6FE"></div><div class="week-day">S</div></div>
+              <div class="week-bar-wrap"><div class="week-bar" style="height:50%;background:#DDD6FE"></div><div class="week-day">S</div></div>
+            </div>
+            <div style="font-size:10px;color:#9CA3AF;margin-top:2px">Avg. 2.4h/day this week</div>
+          </div>
+
+          <div class="section-head" style="padding:0 0 10px">Recent courses</div>
+          <div class="rlist">
+            <div class="ri">
+              <div class="ri-ico" style="background:#EDE9FE">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" fill="#7C3AED" opacity=".2"/><path d="M5 8h10M5 11h6" stroke="#7C3AED" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div class="ri-title">HTML Basics</div>
+                <div class="ri-meta">Web Development · 30 lessons</div>
+                <div class="ri-prog">88% complete</div>
+              </div>
+              <div class="ri-time">2h ago</div>
+            </div>
+            <div class="ri">
+              <div class="ri-ico" style="background:#F3E8FF">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 16V8l6-4 6 4v8" stroke="#9333EA" stroke-width="1.4" stroke-linejoin="round"/><rect x="7" y="11" width="6" height="5" rx="1" fill="#9333EA" opacity=".3"/></svg>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div class="ri-title">Python Intro</div>
+                <div class="ri-meta">Programming · 42 lessons</div>
+                <div class="ri-prog">64% complete</div>
+              </div>
+              <div class="ri-time">Yesterday</div>
+            </div>
+            <div class="ri">
+              <div class="ri-ico" style="background:#FCE7F3">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6" fill="#DB2777" opacity=".15"/><path d="M7 10h6M10 7v6" stroke="#DB2777" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+              <div style="flex:1;min-width:0">
+                <div class="ri-title">Data Science 101</div>
+                <div class="ri-meta">Data · 55 lessons</div>
+                <div class="ri-prog">38% complete</div>
+              </div>
+              <div class="ri-time">3 days ago</div>
+            </div>
+          </div>
+
+          <button class="s3-back">Back to Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
